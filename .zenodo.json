@@ -1,0 +1,28 @@
+{
+  "title": "Formal Derivation: Lean 4 Verification of Phase-Indexed Epistemology",
+  "description": "Lean 4 formalization of the derivation chain from Phase-Indexed Epistemology (Close, 2026). 47 theorems, zero custom axioms, zero sorry/admit/native_decide — every top-level theorem depends only on Lean's standard-library axioms (propext, Classical.choice, Quot.sound). Lean/Mathlib v4.28.0.",
+  "creators": [
+    {
+      "name": "Close, Larsen James",
+      "orcid": "0009-0005-2106-2977"
+    }
+  ],
+  "license": {
+    "id": "CC-BY-4.0"
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.18812866",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ],
+  "keywords": [
+    "formal verification",
+    "Lean 4",
+    "Mathlib",
+    "epistemology",
+    "derivation chain"
+  ],
+  "upload_type": "software"
+}

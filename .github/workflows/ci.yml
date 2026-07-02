@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build
+        run: lake build 2>&1 | tee build.log
+
+      - name: Verify zero sorry
+        run: |
+          if grep -i "declaration uses 'sorry'" build.log; then
+            echo "Build contains sorry"
+            exit 1
+          fi
+          echo "Zero sorry"
+
+      - name: Verify zero custom axioms in source
+        run: |
+          if grep -rnE '^[[:space:]]*axiom\b' Formal Formal.lean --include='*.lean'; then
+            echo "Custom axiom declared in source"
+            exit 1
+          fi
+          echo "No custom axioms in source"
+
+      - name: Verify acceptance test (#print axioms)
+        run: |
+          cat > _axiom_check.lean <<'LEOF'
+          import Formal
+          #print axioms PIE.Geometry.derivation_chain_selects_S2
+          LEOF
+          out=$(lake env lean _axiom_check.lean)
+          rm -f _axiom_check.lean
+          echo "$out"
+          echo "$out" | grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" || {
+            echo "Capstone depends on unexpected axioms"; exit 1; }
+          echo "Acceptance test passed"
