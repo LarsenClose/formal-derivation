@@ -16,11 +16,6 @@ Several theorems depend on no axioms at all (e.g.
 
 There are also **zero** occurrences of `sorry`, `admit`, or `native_decide`.
 
-The previous version of this file inventoried 117 custom axioms. All of them are gone —
-either replaced by genuine proofs, restated as explicit hypotheses (below), or deleted
-along with the off-scope material they supported (GR, RF, networking, crypto/kernel, the
-categorical A1–A7 ground-state axioms, Lefschetz/Euler, Gauss–Bonnet).
-
 ## Explicit premises (hypotheses, not axioms)
 
 The derivation's irreducibly non-mathematical steps, and the two classical theorems not
@@ -33,7 +28,7 @@ about what it assumes. None is a `True`-stub or a trivially-inhabited placeholde
 | Philosophical steps 1→4 | `ChainPremises` (abstract props + entailment links) | Not mathematical theorems; the paper labels them "structural analysis"/"entailment". The chain is proven to *compose*. |
 | Surface classification | `SurfaceClassification : Prop` (the real statement) | Research-grade classical theorem not in Mathlib. The paper's §"central claim" already lists it as a validity condition `C`. Uniqueness is proven *from* it. The **only** mathematical premise. |
 
-**π₁(S²) = 0 is no longer a premise** — it is now proven from scratch via a full
+**π₁(S²) = 0 is not a premise** — it is proven from scratch via a full
 Seifert–van Kampen development (`Formal/Geometry/VanKampen.lean`,
 `Formal/Geometry/SimplyConnectedS2.lean`).
 

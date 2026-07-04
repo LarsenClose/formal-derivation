@@ -8,11 +8,6 @@ Every top-level theorem passes the objective acceptance test: `#print axioms <na
 lists only the three Lean standard-library axioms (`propext`, `Classical.choice`,
 `Quot.sound`) — no axiom defined in this project. Several theorems use no axioms at all.
 
-This artifact replaces an earlier version that axiomatized its argument (117 custom
-axioms, 17 `sorry`, 2 `admit`) and faked its central claims (e.g. `simply_connected_prop : Prop`
-discharged by `True`; a `Nonempty A → Nonempty B` "derivation"). None of that survives.
-What remains is small, honest, and load-bearing.
-
 ---
 
 ## What is proven outright (from Mathlib or developed here)
@@ -77,15 +72,7 @@ because a hypothesis is not an axiom. None is a custom `axiom`; none is a `True`
   theorem not in Mathlib. The paper's §"central claim" already lists "the classification
   theorem for compact surfaces" among the validity conditions `C`; this artifact encodes
   that exact statement as a named premise and proves uniqueness *from* it. This is the
-  **only** mathematical premise — π₁(S²)=0 and the dimension-1 exclusion are now proven.
-
-## What was cut (the paper invokes none of it)
-
-Deleted wholesale: `Schwarzschild/` (general relativity), `RF/` (Maxwell, antenna, MIMO,
-impedance), `Network/`, `Stack/` (crypto, kernel), the `GroundState/` categorical A1–A7
-axioms, the Lefschetz/Euler "bridge", the Gauss–Bonnet/curvature axioms (Mathlib has no
-Riemannian curvature; this is downstream "Power Tools", not part of grounding the depth
-metric), and the decorative Chomsky enum-arithmetic. ≈80 of the old axioms lived here.
+  **only** mathematical premise — π₁(S²)=0 and the dimension-1 exclusion are proven.
 
 ---
 
@@ -104,5 +91,5 @@ import Formal
 -- depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-See `REPORT.md` for the full accounting (kept vs deleted, proven vs developed vs carried)
-and `AXIOMS.md` for the axiom/premise inventory.
+See `MATHEMATICS.md` for what is proven from Mathlib, what is developed beyond it, and
+what is carried as premise — and `AXIOMS.md` for the axiom/premise inventory.
